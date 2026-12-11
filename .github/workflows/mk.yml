@@ -1,0 +1,19 @@
+name: add-og
+on:
+  push:
+    paths:
+      - og.b64
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: base64 -d og.b64 > og.png
+      - run: |
+          git config user.name "mesho"
+          git config user.email "meshobrooo@gmail.com"
+          git add og.png
+          git commit -m "Add og.png"
+          git push
